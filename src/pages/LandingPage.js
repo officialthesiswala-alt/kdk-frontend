@@ -96,7 +96,7 @@ export function LandingPage() {
 
         <div className="lg:col-span-7">
           <img
-            src={`${ASSET_BASE}/01_hero_product_visual.png`}
+            src={`/assets/hero-custom.jpg`}
             alt="KDK Enviro SWM Platform"
             className="w-full rounded-3xl shadow-xl border border-white"
           />
