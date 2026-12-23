@@ -18,7 +18,7 @@ const services = [
   { title: 'House Collection', desc: 'Track door-to-door waste collection', icon: `${ASSET_BASE}/svg_icons/house-collection.svg` },
 ];
 
-export default function LandingPage() {
+export function LandingPage() {
   return (
     <div className="min-h-screen bg-[#F6FAF6] text-[#111827] font-sans">
       {/* Top Navbar */}
@@ -308,3 +308,5 @@ export default function LandingPage() {
     </div>
   );
 }
+
+export default LandingPage;
