@@ -1,0 +1,58 @@
+{
+  "short_name": "kdk enviro",
+  "name": "kdk enviro — SWM & HRMS",
+  "description": "Solid Waste Management, HRMS, live field-team tracking and user charge billing for ULBs.",
+  "icons": [
+    {
+      "src": "/logo192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "browser"],
+  "theme_color": "#1E3F30",
+  "background_color": "#F7F7F4",
+  "orientation": "any",
+  "scope": "/",
+  "categories": ["business", "productivity", "utilities"],
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "Live Tracking",
+      "short_name": "Live",
+      "description": "Field team live map",
+      "url": "/admin/live-tracking",
+      "icons": [{ "src": "/logo192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "House Collection",
+      "short_name": "Collect",
+      "description": "Mark household collection",
+      "url": "/house-collection",
+      "icons": [{ "src": "/logo192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "My Routes",
+      "short_name": "Routes",
+      "description": "Assigned routes and navigation",
+      "url": "/my-routes",
+      "icons": [{ "src": "/logo192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Bills",
+      "short_name": "Bills",
+      "description": "User charge bills",
+      "url": "/admin/bills",
+      "icons": [{ "src": "/logo192.png", "sizes": "192x192" }]
+    }
+  ]
+}
