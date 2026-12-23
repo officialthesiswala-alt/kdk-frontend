@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Play, Shield, MapPin, BarChart3, Cloud, Building2, Landmark, Sparkles } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Play, Shield, MapPin, BarChart3, Cloud, Landmark, Sparkles } from 'lucide-react';
 
 const ASSET_BASE = '/assets/kdk_enviro_website_assets';
 
