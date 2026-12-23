@@ -292,14 +292,24 @@ export const AdminEmployees = () => {
                 </div>
                 <div>
                   <label className="text-xs font-bold text-[#88A08A] uppercase tracking-wider mb-1 block">Department</label>
-                  <input
+                  <select
                     data-testid="employee-department-input"
-                    type="text"
                     required
                     value={formData.department}
                     onChange={(e) => setFormData({...formData, department: e.target.value})}
                     className="bg-transparent border-b-2 border-[#E2E4DE] focus:border-[#1E3F30] outline-none py-2 w-full text-[#1A1D1A] transition-colors"
-                  />
+                  >
+                    <option value="">Select Department</option>
+                    <option value="Operations">Operations</option>
+                    <option value="HR">HR</option>
+                    <option value="Management">Management</option>
+                    <option value="Field">Field</option>
+                    <option value="MRF">MRF</option>
+                    <option value="Sanitation">Sanitation</option>
+                    <option value="Accounts">Accounts</option>
+                    <option value="IT">IT</option>
+                    <option value="Admin">Admin</option>
+                  </select>
                 </div>
               </div>
               <div className="flex gap-3">
