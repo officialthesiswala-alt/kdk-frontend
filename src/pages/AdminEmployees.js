@@ -300,15 +300,13 @@ export const AdminEmployees = () => {
                     className="bg-transparent border-b-2 border-[#E2E4DE] focus:border-[#1E3F30] outline-none py-2 w-full text-[#1A1D1A] transition-colors"
                   >
                     <option value="">Select Department</option>
-                    <option value="Operations">Operations</option>
-                    <option value="HR">HR</option>
-                    <option value="Management">Management</option>
-                    <option value="Field">Field</option>
-                    <option value="MRF">MRF</option>
-                    <option value="Sanitation">Sanitation</option>
-                    <option value="Accounts">Accounts</option>
-                    <option value="IT">IT</option>
-                    <option value="Admin">Admin</option>
+                    <option value="Driver">Driver</option>
+                    <option value="Helper">Helper</option>
+                    <option value="Supervisor">Supervisor</option>
+                    <option value="HR Manager">HR Manager</option>
+                    <option value="Administrator">Administrator</option>
+                    <option value="Field Executive">Field Executive</option>
+                    <option value="MRF Staff">MRF Staff</option>
                   </select>
                 </div>
               </div>
