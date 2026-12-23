@@ -1,109 +1,310 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ShieldCheck, MapPin, FileText, MessageSquare, Sparkles } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Play, Shield, MapPin, BarChart3, Cloud, Building2, Landmark, Sparkles } from 'lucide-react';
+
+const ASSET_BASE = '/assets/kdk_enviro_website_assets';
+
+const services = [
+  { title: 'Dashboard', desc: 'Operational overview and key metrics', icon: `${ASSET_BASE}/svg_icons/dashboard.svg` },
+  { title: 'Live Tracking', desc: 'Real-time field team and vehicle tracking', icon: `${ASSET_BASE}/svg_icons/live-tracking.svg` },
+  { title: 'Ward Monitor', desc: 'Ward-wise operations and performance', icon: `${ASSET_BASE}/svg_icons/ward-monitor.svg` },
+  { title: 'Reports', desc: 'Collections, attendance, complaints and more', icon: `${ASSET_BASE}/svg_icons/reports.svg` },
+  { title: 'Employees (HRMS)', desc: 'Manage workforce, roles and profiles', icon: `${ASSET_BASE}/svg_icons/employees.svg` },
+  { title: 'Designations', desc: 'Define roles and organizational structure', icon: `${ASSET_BASE}/svg_icons/designations.svg` },
+  { title: 'Attendance', desc: 'Field & office attendance tracking', icon: `${ASSET_BASE}/svg_icons/attendance.svg` },
+  { title: 'Leave Requests', desc: 'Employee leave management', icon: `${ASSET_BASE}/svg_icons/leave-requests.svg` },
+  { title: 'Routes (KML)', desc: 'Plan, assign and optimize collection routes', icon: `${ASSET_BASE}/svg_icons/routes-kml.svg` },
+  { title: 'Complaints', desc: 'Register, assign and track citizen complaints', icon: `${ASSET_BASE}/svg_icons/complaints.svg` },
+  { title: 'House Collection', desc: 'Track door-to-door waste collection', icon: `${ASSET_BASE}/svg_icons/house-collection.svg` },
+];
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#EEF2F6] via-[#F6F8FB] to-[#E8EEF5] text-[#111827] font-sans">
+    <div className="min-h-screen bg-[#F6FAF6] text-[#111827] font-sans">
       {/* Top Navbar */}
-      <header className="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-[#3B82F6] to-[#EC4899] flex items-center justify-center text-white font-bold shadow-md">
-            K
+      <header className="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-[#E5EDE5]">
+        <div className="max-w-7xl mx-auto px-6 py-3.5 flex items-center justify-between">
+          <Link to="/" className="flex items-center gap-2.5">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#166534] to-[#22C55E] flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
+              K
+            </div>
+            <div>
+              <div className="text-base font-extrabold tracking-tight text-[#14532D] leading-none">KDK ENVIRO</div>
+              <div className="text-[10px] font-semibold tracking-wider text-[#16A34A] uppercase">Private Limited</div>
+            </div>
+          </Link>
+
+          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#374151]">
+            <a href="#top" className="px-3 py-1 rounded-full bg-[#DCFCE7] text-[#166534] font-semibold">Home</a>
+            <a href="#services" className="hover:text-[#166534]">Services</a>
+            <a href="#why-us" className="hover:text-[#166534]">Features</a>
+            <a href="#preview" className="hover:text-[#166534]">Platform</a>
+            <a href="#pricing" className="hover:text-[#166534]">Pricing</a>
+            <Link to="/public-bill" className="hover:text-[#166534]">Pay Bill</Link>
+            <Link to="/public-complaint" className="hover:text-[#166534]">Complaints</Link>
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <Link
+              to="/login"
+              className="px-4 py-2 rounded-full border border-[#D1D5DB] bg-white hover:bg-[#F9FAFB] text-sm font-semibold text-[#111827] transition-colors"
+            >
+              Login
+            </Link>
+            <Link
+              to="/login"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#166534] hover:bg-[#14532D] text-white text-sm font-semibold shadow-sm transition-colors"
+            >
+              Get Started <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
-          <span className="text-xl font-bold tracking-tight">KDK Enviro</span>
         </div>
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-[#4B5563]">
-          <Link to="/public-bill" className="hover:text-[#111827] transition-colors">Pay Bill</Link>
-          <Link to="/public-complaint" className="hover:text-[#111827] transition-colors">Complaints</Link>
-          <Link to="/kiosk-feedback" className="hover:text-[#111827] transition-colors">Feedback</Link>
-        </nav>
-        <Link
-          to="/login"
-          className="px-5 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold shadow-md shadow-blue-500/20 transition-all"
-        >
-          Portal Login
-        </Link>
       </header>
 
       {/* Hero Section */}
-      <main className="max-w-6xl mx-auto px-6 pt-8 pb-16 space-y-10">
-        <section className="rounded-[32px] bg-white/80 backdrop-blur-xl border border-white shadow-[0_20px_60px_rgba(15,23,42,0.08)] p-8 md:p-12 grid md:grid-cols-2 gap-10 items-center">
-          <div className="space-y-6">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFF6FF] text-[#2563EB] text-xs font-semibold">
-              <Sparkles className="w-3.5 h-3.5" /> Smart Solid Waste Management
-            </span>
-            <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.1] text-[#0F172A]">
-              Clean Cities.<br />Smart Operations.
-            </h1>
-            <p className="text-[#475569] text-base md:text-lg leading-relaxed">
-              Unified attendance, live GPS fleet tracking, door-to-door collection, MRF analytics, and citizen services in one modern platform.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Link
-                to="/login"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-sm shadow-lg shadow-blue-500/25 transition-all"
-              >
-                Open Portal <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                to="/public-bill"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FDE68A]/70 hover:bg-[#FDE68A] text-[#92400E] font-semibold text-sm transition-all"
-              >
-                Check Bill
-              </Link>
-              <Link
-                to="/public-complaint"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-[#E2E8F0] hover:bg-[#F8FAFC] text-[#334155] font-semibold text-sm transition-all"
-              >
-                File Complaint
-              </Link>
-            </div>
+      <section id="top" className="max-w-7xl mx-auto px-6 pt-10 pb-12 grid lg:grid-cols-12 gap-8 items-center">
+        <div className="lg:col-span-5 space-y-5">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#DCFCE7] text-[#166534] text-xs font-semibold">
+            <Sparkles className="w-3.5 h-3.5" /> SWM &amp; Urban Operations Platform
+          </span>
+          <h1 className="text-3xl md:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.15] text-[#0F172A]">
+            A Complete Digital Platform for Solid Waste Management <span className="text-[#166534]">&amp; Urban Operations</span>
+          </h1>
+          <p className="text-[#4B5563] text-base leading-relaxed">
+            Manage field teams, routes, collection, complaints, assets, user charges and HRMS — all in one integrated platform for cleaner and smarter cities.
+          </p>
+          <div className="flex flex-wrap gap-3 pt-1">
+            <Link
+              to="/login"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#166534] hover:bg-[#14532D] text-white font-semibold text-sm shadow-md transition-all"
+            >
+              Request a Demo <ArrowRight className="w-4 h-4" />
+            </Link>
+            <a
+              href="#preview"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-[#D1D5DB] hover:bg-[#F9FAFB] text-[#111827] font-semibold text-sm transition-all"
+            >
+              <Play className="w-4 h-4 text-[#166534]" /> Watch Overview
+            </a>
           </div>
-
-          {/* Pastel Glass Visual Card */}
-          <div className="relative h-72 md:h-96 rounded-[28px] bg-gradient-to-br from-[#FBCFE8] via-[#FDE68A]/70 to-[#93C5FD] p-6 flex flex-col justify-between shadow-inner overflow-hidden">
-            <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-white/40 blur-2xl" />
-            <div className="absolute -bottom-12 -left-12 w-48 h-48 rounded-full bg-[#818CF8]/30 blur-2xl" />
-            <div className="relative z-10 flex justify-between items-center">
-              <span className="px-3 py-1 rounded-full bg-white/70 backdrop-blur text-xs font-semibold text-[#1E293B]">
-                Live Operations
-              </span>
-              <span className="w-3 h-3 rounded-full bg-[#10B981] ring-4 ring-white/50" />
-            </div>
-            <div className="relative z-10 bg-white/75 backdrop-blur-md rounded-2xl p-5 border border-white/80 shadow-sm">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">KDK Enviro SWM</p>
-              <p className="text-2xl font-bold text-[#0F172A] mt-1">100% Digital Ward Tracking</p>
-              <p className="text-sm text-[#475569] mt-1">Real-time attendance, routes, billing &amp; citizen feedback.</p>
-            </div>
+          <div className="flex flex-wrap gap-4 pt-2 text-xs font-medium text-[#374151]">
+            <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-[#16A34A]" /> End-to-end Operations</span>
+            <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-[#16A34A]" /> Real-time Tracking</span>
+            <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-[#16A34A]" /> Scalable &amp; Secure</span>
           </div>
-        </section>
+        </div>
 
-        {/* Feature Cards */}
-        <section className="grid md:grid-cols-4 gap-5">
+        <div className="lg:col-span-7">
+          <img
+            src={`${ASSET_BASE}/01_hero_product_visual.png`}
+            alt="KDK Enviro SWM Platform"
+            className="w-full rounded-3xl shadow-xl border border-white"
+          />
+        </div>
+      </section>
+
+      {/* 4-Column Highlights */}
+      <section className="max-w-7xl mx-auto px-6 pb-12">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { title: 'Staff & Attendance', desc: 'Selfie check-in, leave & shift tracking', icon: ShieldCheck, bg: 'from-[#A5F3FC]/60 to-[#E0F2FE]/80', to: '/login' },
-            { title: 'Live GPS Tracking', desc: 'Monitor collection vehicles & routes', icon: MapPin, bg: 'from-[#FBCFE8]/60 to-[#FCE7F3]/80', to: '/login' },
-            { title: 'Citizen Billing', desc: 'Instant property bill lookup & receipts', icon: FileText, bg: 'from-[#BFDBFE]/70 to-[#DBEAFE]/80', to: '/public-bill' },
-            { title: 'Public Feedback', desc: 'Complaints & toilet kiosk ratings', icon: MessageSquare, bg: 'from-[#DDD6FE]/60 to-[#EDE9FE]/80', to: '/kiosk-feedback' },
+            { icon: Shield, title: 'Integrated SWM & HRMS', desc: 'Operations and workforce together' },
+            { icon: MapPin, title: 'Real-time Field Tracking', desc: 'Monitor teams and assets live' },
+            { icon: BarChart3, title: 'Data-Driven Operations', desc: 'Reports for better decisions' },
+            { icon: Cloud, title: 'Cloud Based & Secure', desc: 'Reliable, scalable and always available' },
           ].map((item) => {
             const Icon = item.icon;
             return (
-              <Link
-                key={item.title}
-                to={item.to}
-                className={`rounded-3xl bg-gradient-to-br ${item.bg} backdrop-blur-md border border-white/80 p-6 shadow-sm hover:shadow-md transition-all group`}
-              >
-                <div className="w-11 h-11 rounded-2xl bg-white/90 flex items-center justify-center shadow-sm mb-4 group-hover:scale-105 transition-transform">
-                  <Icon className="w-5 h-5 text-[#2563EB]" />
+              <div key={item.title} className="bg-white rounded-2xl p-4 border border-[#E5EDE5] shadow-sm flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-xl bg-[#DCFCE7] flex items-center justify-center shrink-0">
+                  <Icon className="w-5 h-5 text-[#166534]" />
                 </div>
-                <h3 className="font-bold text-[#0F172A]">{item.title}</h3>
-                <p className="text-sm text-[#475569] mt-1">{item.desc}</p>
-              </Link>
+                <div>
+                  <h3 className="font-bold text-sm text-[#111827]">{item.title}</h3>
+                  <p className="text-xs text-[#6B7280]">{item.desc}</p>
+                </div>
+              </div>
             );
           })}
-        </section>
-      </main>
+        </div>
+      </section>
+
+      {/* Our Services */}
+      <section id="services" className="max-w-7xl mx-auto px-6 py-10">
+        <div className="grid lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-4 space-y-3">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#16A34A]">Our Services</span>
+            <h2 className="text-3xl font-extrabold text-[#0F172A] leading-tight">
+              All Your Urban Operations <span className="text-[#166534]">in One Platform</span>
+            </h2>
+            <p className="text-sm text-[#4B5563] leading-relaxed">
+              A unified suite to manage solid waste, field operations, complaints, user charges and human resources efficiently.
+            </p>
+          </div>
+          <div className="lg:col-span-8 grid sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+            {services.map((s) => (
+              <div key={s.title} className="bg-white rounded-2xl p-4 border border-[#E5EDE5] shadow-sm hover:shadow-md transition-shadow flex items-start gap-3">
+                <img src={s.icon} alt={s.title} className="w-9 h-9 rounded-lg bg-[#F0FDF4] p-1.5 shrink-0" />
+                <div>
+                  <h3 className="font-bold text-sm text-[#111827]">{s.title}</h3>
+                  <p className="text-xs text-[#6B7280] mt-0.5">{s.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose KDK Enviro */}
+      <section id="why-us" className="max-w-7xl mx-auto px-6 py-8">
+        <div className="bg-[#EAF5EA] rounded-3xl p-8 border border-[#D1E7D1]">
+          <h2 className="text-2xl font-extrabold text-center text-[#0F172A] mb-6">Why Choose KDK Enviro Platform?</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {[
+              { title: 'Operational Efficiency', desc: 'Streamline collection, workforce and field operations.' },
+              { title: 'Better Monitoring', desc: 'Real-time tracking and ward-level insights.' },
+              { title: 'Transparency', desc: 'Track collections, complaints and user charges.' },
+              { title: 'Revenue Management', desc: 'Manage user charges, bills and payments digitally.' },
+              { title: 'Scalable & Flexible', desc: 'Suitable for municipalities, ULBs and smart cities.' },
+            ].map((b) => (
+              <div key={b.title} className="bg-white/90 rounded-2xl p-4 border border-white shadow-sm">
+                <h3 className="font-bold text-sm text-[#14532D]">{b.title}</h3>
+                <p className="text-xs text-[#4B5563] mt-1">{b.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section className="max-w-7xl mx-auto px-6 py-10 text-center">
+        <h2 className="text-2xl font-extrabold text-[#0F172A]">How It Works?</h2>
+        <p className="text-sm text-[#6B7280] mt-1 mb-8">Get started in just four simple steps.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {[
+            { step: '1. Create Your Account', desc: 'Set up your organization in minutes.' },
+            { step: '2. Configure Operations', desc: 'Add wards, routes, teams and collection plans.' },
+            { step: '3. Onboard Your Team', desc: 'Add employees and assign roles.' },
+            { step: '4. Go Live', desc: 'Track, manage and optimize your operations in real time.' },
+          ].map((item, idx) => (
+            <div key={item.step} className="bg-white rounded-2xl p-6 border border-[#E5EDE5] shadow-sm">
+              <div className="w-10 h-10 rounded-full bg-[#16A34A] text-white font-bold flex items-center justify-center mx-auto mb-3">
+                {idx + 1}
+              </div>
+              <h3 className="font-bold text-sm text-[#111827]">{item.step}</h3>
+              <p className="text-xs text-[#6B7280] mt-1">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Platform Preview */}
+      <section id="preview" className="max-w-7xl mx-auto px-6 py-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-wider text-[#16A34A]">Platform Preview</span>
+            <h2 className="text-2xl font-extrabold text-[#0F172A]">See the Platform in Action</h2>
+            <p className="text-sm text-[#6B7280]">A closer look at the KDK Enviro SWM platform and its key modules.</p>
+          </div>
+          <Link to="/login" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#D1D5DB] text-sm font-semibold text-[#111827] hover:bg-[#F9FAFB]">
+            <Play className="w-4 h-4 text-[#166534]" /> Open Live Portal
+          </Link>
+        </div>
+        <div className="grid md:grid-cols-3 gap-6">
+          {[
+            { img: `${ASSET_BASE}/05_live_tracking_preview.png`, title: 'Live Tracking', desc: 'Track vehicles and field teams in real time.' },
+            { img: `${ASSET_BASE}/06_ward_monitor_preview.png`, title: 'Ward Monitor', desc: 'Monitor ward-wise collection and performance.' },
+            { img: `${ASSET_BASE}/07_reports_analytics_preview.png`, title: 'Reports & Analytics', desc: 'Get detailed insights and operational reports.' },
+          ].map((p) => (
+            <div key={p.title} className="bg-white rounded-2xl overflow-hidden border border-[#E5EDE5] shadow-sm">
+              <img src={p.img} alt={p.title} className="w-full h-48 object-cover border-b border-[#E5EDE5]" />
+              <div className="p-4">
+                <h3 className="font-bold text-sm text-[#111827]">{p.title}</h3>
+                <p className="text-xs text-[#6B7280] mt-0.5">{p.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Ideal For */}
+      <section className="max-w-7xl mx-auto px-6 py-8">
+        <h2 className="text-xl font-extrabold text-[#0F172A] mb-4">Built for Urban Local Bodies and Smart City Operations</h2>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            { title: 'Municipal Corporations', desc: 'City-wide SWM and operations' },
+            { title: 'Nagar Nigams', desc: 'Ward management and monitoring' },
+            { title: 'Municipal Councils', desc: 'Collection and citizen services' },
+            { title: 'Smart Cities', desc: 'Integrated and digital operations' },
+          ].map((i) => (
+            <div key={i.title} className="bg-white rounded-2xl p-5 border border-[#E5EDE5] shadow-sm flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[#DCFCE7] flex items-center justify-center shrink-0">
+                <Landmark className="w-5 h-5 text-[#166534]" />
+              </div>
+              <div>
+                <h3 className="font-bold text-sm text-[#111827]">{i.title}</h3>
+                <p className="text-xs text-[#6B7280]">{i.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Pricing Banner */}
+      <section id="pricing" className="max-w-7xl mx-auto px-6 py-8">
+        <div className="rounded-3xl bg-gradient-to-r from-[#14532D] to-[#16A34A] text-white p-8 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-lg">
+          <div>
+            <h2 className="text-2xl font-extrabold">Simple &amp; Flexible Pricing</h2>
+            <p className="text-sm text-white/85 mt-1">Choose a plan that fits your organization's size and requirements.</p>
+          </div>
+          <div className="grid grid-cols-2 gap-x-8 gap-y-2 text-xs font-medium">
+            <span>? All core modules (SWM + HRMS)</span>
+            <span>? Training &amp; onboarding</span>
+            <span>? Role-based access</span>
+            <span>? Ongoing support</span>
+            <span>? Cloud deployment</span>
+            <span>? Customization (optional)</span>
+          </div>
+          <Link to="/login" className="px-6 py-3 rounded-full bg-white text-[#14532D] font-bold text-sm hover:bg-[#F0FDF4] shrink-0">
+            Get Pricing Details ?
+          </Link>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-[#0F2E1A] text-white mt-10">
+        <div className="max-w-7xl mx-auto px-6 py-10 grid md:grid-cols-4 gap-8 text-sm">
+          <div>
+            <div className="font-extrabold text-lg">KDK ENVIRO PRIVATE LIMITED</div>
+            <p className="text-white/70 text-xs mt-2">
+              A technology-driven company building smart, clean and sustainable urban environments.
+            </p>
+          </div>
+          <div>
+            <div className="font-bold mb-2">Platform</div>
+            <ul className="space-y-1 text-xs text-white/75">
+              <li><a href="#services">Modules</a></li>
+              <li><a href="#why-us">Features</a></li>
+              <li><a href="#pricing">Pricing</a></li>
+            </ul>
+          </div>
+          <div>
+            <div className="font-bold mb-2">Citizen Services</div>
+            <ul className="space-y-1 text-xs text-white/75">
+              <li><Link to="/public-bill">Pay User Charge Bill</Link></li>
+              <li><Link to="/public-complaint">Register Complaint</Link></li>
+              <li><Link to="/kiosk-feedback">Kiosk Feedback</Link></li>
+            </ul>
+          </div>
+          <div>
+            <div className="font-bold mb-2">Get in Touch</div>
+            <p className="text-xs text-white/75">info@kdkenviro.com</p>
+            <p className="text-xs text-white/75 mt-1">Gwalior, Madhya Pradesh, India</p>
+          </div>
+        </div>
+        <div className="border-t border-white/10 text-center py-4 text-xs text-white/60">
+          © 2026 KDK Enviro Private Limited. All rights reserved.
+        </div>
+      </footer>
     </div>
   );
 }
