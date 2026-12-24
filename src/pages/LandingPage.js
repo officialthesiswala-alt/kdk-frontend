@@ -20,7 +20,7 @@ const services = [
 
 export function LandingPage() {
   return (
-    <div className="min-h-screen bg-[#F6FAF6] text-[#111827] font-sans">
+    <div className="min-h-screen scroll-smooth bg-[#F6FAF6] text-[#111827] font-sans">
       {/* Top Navbar */}
       <header className="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-[#E5EDE5]">
         <div className="max-w-7xl mx-auto px-6 py-3.5 flex items-center justify-between">
@@ -136,7 +136,7 @@ export function LandingPage() {
           </div>
           <div className="lg:col-span-8 grid sm:grid-cols-2 md:grid-cols-3 gap-3.5">
             {services.map((s) => (
-              <div key={s.title} className="bg-white rounded-2xl p-4 border border-[#E5EDE5] shadow-sm hover:shadow-md transition-shadow flex items-start gap-3">
+              <div key={s.title} className="bg-white rounded-2xl p-4 border border-[#E5EDE5] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex items-start gap-3">
                 <img src={s.icon} alt={s.title} className="w-9 h-9 rounded-lg bg-[#F0FDF4] p-1.5 shrink-0" />
                 <div>
                   <h3 className="font-bold text-sm text-[#111827]">{s.title}</h3>
@@ -291,7 +291,8 @@ export function LandingPage() {
           </div>
           <div>
             <div className="font-bold mb-2">Get in Touch</div>
-            <p className="text-xs text-white/75">info@kdkenviro.com</p>
+            <p className="text-xs text-white/75">+919870108184, +919203871011</p>
+            <p className="text-xs text-white/75 mt-1">info@kdkenviro.com</p>
             <p className="text-xs text-white/75 mt-1">Gwalior, Madhya Pradesh, India</p>
           </div>
         </div>
