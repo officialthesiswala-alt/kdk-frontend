@@ -24,14 +24,8 @@ export function LandingPage() {
       {/* Top Navbar */}
       <header className="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-[#E5EDE5]">
         <div className="max-w-7xl mx-auto px-6 py-3.5 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#166534] to-[#22C55E] flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
-              K
-            </div>
-            <div>
-              <div className="text-base font-extrabold tracking-tight text-[#14532D] leading-none">KDK ENVIRO</div>
-              <div className="text-[10px] font-semibold tracking-wider text-[#16A34A] uppercase">Private Limited</div>
-            </div>
+          <Link to="/" className="flex items-center">
+            <img src="/assets/kdk-logo.jpg" alt="KDK Enviro Private Limited" className="h-11 w-auto object-contain" />
           </Link>
 
           <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#374151]">
