@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import {
   BarChart3, Users, Calendar, FileText, MapPin, LogOut,
@@ -67,7 +67,7 @@ export const AdminSidebar = () => {
   };
 
   return (
-    <aside className="w-64 bg-white text-[#111827] border-r border-[#E5E7EB] h-screen fixed left-0 top-0 flex flex-col">
+    <aside className="w-64 bg-gradient-to-b from-[#14532D] to-[#166534] text-white h-screen fixed left-0 top-0 flex flex-col">
       <div className="p-6 pb-4 border-b border-[#2C5C46]">
         <h1 className="text-2xl font-black tracking-tight">kdk enviro</h1>
         <p className="text-[#88A08A] text-xs mt-1">
