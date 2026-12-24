@@ -154,7 +154,7 @@ export function LandingPage() {
       {/* Why Choose KDK Enviro */}
       <section id="why-us" className="max-w-7xl mx-auto px-6 py-8">
         <div className="bg-[#EAF5EA] rounded-3xl p-8 border border-[#D1E7D1]">
-          <h2 className="text-2xl font-extrabold text-center text-[#0F172A] mb-6">Why Choose KDK Enviro Platform?</h2>
+          <h2 className="text-2xl font-extrabold text-center text-[#0F172A] mb-6">Why Choose KDK Enviro Platform</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {[
               { title: 'Operational Efficiency', desc: 'Streamline collection, workforce and field operations.' },
@@ -174,7 +174,7 @@ export function LandingPage() {
 
       {/* How It Works */}
       <section className="max-w-7xl mx-auto px-6 py-10 text-center">
-        <h2 className="text-2xl font-extrabold text-[#0F172A]">How It Works?</h2>
+        <h2 className="text-2xl font-extrabold text-[#0F172A]">How It Works</h2>
         <p className="text-sm text-[#6B7280] mt-1 mb-8">Get started in just four simple steps.</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
@@ -386,13 +386,13 @@ export function LandingPage() {
           href="https://wa.me/919870108184"
           target="_blank"
           rel="noreferrer"
-          className="px-4 py-2.5 rounded-full bg-[#25D366] text-white text-xs font-bold shadow-lg hover:scale-105 transition-transform text-center"
+          className="px-4 py-2.5 rounded-full bg-[#25D366] text-white text-sm font-semibold shadow-lg hover:scale-105 transition-transform text-center"
         >
           WhatsApp: 9870108184
         </a>
         <a
           href="tel:+919203871011"
-          className="px-4 py-2.5 rounded-full bg-[#166534] text-white text-xs font-bold shadow-lg hover:scale-105 transition-transform text-center"
+          className="px-4 py-2.5 rounded-full bg-[#166534] text-white text-sm font-semibold shadow-lg hover:scale-105 transition-transform text-center"
         >
           Call: 9203871011
         </a>
