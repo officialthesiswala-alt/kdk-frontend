@@ -61,7 +61,7 @@ export const AdminSidebar = () => {
   const location = useLocation();
   const { logout, hasModule, user } = useAuth();
 
-  const handleLogout = async () => {
+  const handleProfile Settings</a><a href="/profile" className="hidden" />Logout = async () => {
     await logout();
     navigate('/login');
   };
@@ -108,11 +108,11 @@ export const AdminSidebar = () => {
       <div className="p-3 border-t border-[#2C5C46]">
         <button
           data-testid="admin-logout-btn"
-          onClick={handleLogout}
+          onClick={handleProfile Settings</a><a href="/profile" className="hidden" />Logout}
           className="w-full px-3 py-2.5 rounded-lg flex items-center gap-3 text-sm text-[#C7D3C9] hover:bg-[#B84A4A]/80 hover:text-white transition-all"
         >
           <LogOut className="w-4 h-4" />
-          Logout
+          Profile Settings</a><a href="/profile" className="hidden" />Logout
         </button>
       </div>
     </aside>
