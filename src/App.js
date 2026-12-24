@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
@@ -16,6 +16,7 @@ import { EndTrip } from './pages/EndTrip';
 import { FieldPhotos } from './pages/FieldPhotos';
 import { MyRoutes } from './pages/MyRoutes';
 import { AdminDashboard } from './pages/AdminDashboard';
+import { AdminVTS } from './pages/AdminVTS';
 import { AdminEmployees } from './pages/AdminEmployees';
 import { AdminAttendance } from './pages/AdminAttendance';
 import { AdminLeaveRequests } from './pages/AdminLeaveRequests';
@@ -85,7 +86,8 @@ const AppRoutes = () => {
       <Route path="/kiosk/feedback/:toilet_id" element={<KioskFeedback />} />
 
       {/* Admin routes */}
-      <Route path="/admin/dashboard" element={<ProtectedRoute adminOnly><AdminDashboard /></ProtectedRoute>} />
+      <Route path="/admin/vts" element={<AdminVTS />} />
+          <Route path="/admin/dashboard" element={<ProtectedRoute adminOnly><AdminDashboard /></ProtectedRoute>} />
       <Route path="/admin/employees" element={<ProtectedRoute adminOnly><AdminEmployees /></ProtectedRoute>} />
       <Route path="/admin/designations" element={<ProtectedRoute adminOnly><AdminDesignations /></ProtectedRoute>} />
       <Route path="/admin/wards" element={<ProtectedRoute adminOnly><AdminWards /></ProtectedRoute>} />
