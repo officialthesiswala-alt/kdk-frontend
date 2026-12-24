@@ -36,6 +36,7 @@ export function LandingPage() {
             <a href="#pricing" className="hover:text-[#166534]">Pricing</a>
             <Link to="/public-bill" className="hover:text-[#166534]">Pay Bill</Link>
             <Link to="/public-complaint" className="hover:text-[#166534]">Complaints</Link>
+            <a href="mailto:sales@kdkenviro.in" className="hover:text-[#166534]">sales@kdkenviro.in</a>
           </nav>
 
           <div className="flex items-center gap-3">
@@ -292,7 +293,12 @@ export function LandingPage() {
           <div>
             <div className="font-bold mb-2">Get in Touch</div>
             <p className="text-xs text-white/75">+919870108184, +919203871011</p>
+            <p className="text-xs text-white/75 mt-1"><a href="mailto:sales@kdkenviro.in" className="hover:underline">sales@kdkenviro.in</a></p>
             <p className="text-xs text-white/75 mt-1">info@kdkenviro.com</p>
+            <div className="flex gap-2 mt-3">
+              <a href="https://wa.me/919870108184" target="_blank" rel="noreferrer" className="px-3 py-1.5 rounded-full bg-[#25D366] text-white text-xs font-semibold hover:opacity-90">WhatsApp</a>
+              <a href="tel:+919203871011" className="px-3 py-1.5 rounded-full bg-white text-[#14532D] text-xs font-semibold hover:bg-[#F0FDF4]">Call Now</a>
+            </div>
             <p className="text-xs text-white/75 mt-1">Gwalior, Madhya Pradesh, India</p>
           </div>
         </div>
@@ -300,6 +306,23 @@ export function LandingPage() {
           © 2026 KDK Enviro Private Limited. All rights reserved.
         </div>
       </footer>
+      {/* Floating WhatsApp & Call Buttons */}
+      <div className="fixed bottom-5 right-5 z-40 flex flex-col gap-2.5">
+        <a
+          href="https://wa.me/919870108184"
+          target="_blank"
+          rel="noreferrer"
+          className="px-4 py-2.5 rounded-full bg-[#25D366] text-white text-xs font-bold shadow-lg hover:scale-105 transition-transform text-center"
+        >
+          WhatsApp: 9870108184
+        </a>
+        <a
+          href="tel:+919203871011"
+          className="px-4 py-2.5 rounded-full bg-[#166534] text-white text-xs font-bold shadow-lg hover:scale-105 transition-transform text-center"
+        >
+          Call: 9203871011
+        </a>
+      </div>
     </div>
   );
 }
