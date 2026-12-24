@@ -99,12 +99,7 @@ export function LandingPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-7">
-          <img
-            src={`/assets/hero-custom.jpg`}
-            alt="KDK Enviro SWM Platform"
-            className="w-full rounded-3xl shadow-xl border border-white"
-          />
+          <div className="lg:col-span-7" />
         </div>
       </section>
 
