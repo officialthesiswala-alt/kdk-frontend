@@ -1,4 +1,4 @@
-import React from 'react';
+ï»¿import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Play, Shield, MapPin, BarChart3, Cloud, Landmark, Sparkles } from 'lucide-react';
 
@@ -68,15 +68,15 @@ export function LandingPage() {
         style={{ backgroundImage: "url('/assets/hero-custom.jpg')" }}
       >
         <div className="max-w-7xl mx-auto px-6 py-16 md:py-24 grid lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-5 space-y-5">
+          <div className="lg:col-span-4 space-y-4">
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#DCFCE7] text-[#166534] text-xs font-semibold">
             <Sparkles className="w-3.5 h-3.5" /> SWM &amp; Urban Operations Platform
           </span>
-          <h1 className="text-3xl md:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.15] text-[#0F172A]">
+          <h1 className="text-3xl md:text-4xl lg:text-[34px] font-extrabold tracking-tight leading-[1.15] text-[#0F172A]">
             A Complete Digital Platform for Solid Waste Management <span className="text-[#166534]">&amp; Urban Operations</span>
           </h1>
           <p className="text-[#4B5563] text-base leading-relaxed">
-            Manage field teams, routes, collection, complaints, assets, user charges and HRMS — all in one integrated platform for cleaner and smarter cities.
+            Manage field teams, routes, collection, complaints, assets, user charges and HRMS - all in one integrated platform for cleaner and smarter cities.
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
             <Link
@@ -99,7 +99,7 @@ export function LandingPage() {
           </div>
         </div>
 
-          <div className="lg:col-span-7" />
+          <div className="lg:col-span-8" />
         </div>
       </section>
 
@@ -302,7 +302,7 @@ export function LandingPage() {
           </div>
         </div>
         <div className="border-t border-white/10 text-center py-4 text-xs text-white/60">
-          © 2026 KDK Enviro Private Limited. All rights reserved.
+          Â© 2026 KDK Enviro Private Limited. All rights reserved.
         </div>
       </footer>
     </div>
