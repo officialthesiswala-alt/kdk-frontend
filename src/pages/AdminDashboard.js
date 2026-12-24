@@ -98,7 +98,7 @@ export const AdminDashboard = () => {
 
         {/* Live summary */}
         <div className="bg-white rounded-xl border border-[#E2E4DE] p-5 shadow-sm mb-6">
-          <h3 className="font-bold text-[#1A1D1A] mb-3 flex items-center gap-2"><Truck className="w-4 h-4" /> Field Team â€” Live</h3>
+          <h3 className="font-bold text-[#1A1D1A] mb-3 flex items-center gap-2"><Truck className="w-4 h-4" /> Field Team - Live</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <div className="bg-[#F7F7F4] rounded-lg p-3 text-center"><p className="text-xs text-[#5C665D]">Online</p><p className="text-2xl font-black text-emerald-600">{liveCounters.online || 0}</p></div>
             <div className="bg-[#F7F7F4] rounded-lg p-3 text-center"><p className="text-xs text-[#5C665D]">Idle 15m+</p><p className="text-2xl font-black text-amber-600">{liveCounters.idle_15min || 0}</p></div>
