@@ -68,7 +68,7 @@ export function LandingPage() {
         style={{ backgroundImage: "url('/assets/hero-custom.jpg')" }}
       >
         <div className="max-w-7xl mx-auto px-6 py-16 md:py-24 grid lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-5 space-y-5 bg-white/75 backdrop-blur-sm rounded-3xl p-6 md:p-8 shadow-sm">
+          <div className="lg:col-span-5 space-y-5">
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#DCFCE7] text-[#166534] text-xs font-semibold">
             <Sparkles className="w-3.5 h-3.5" /> SWM &amp; Urban Operations Platform
           </span>
