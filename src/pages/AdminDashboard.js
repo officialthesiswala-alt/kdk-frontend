@@ -71,7 +71,7 @@ export const AdminDashboard = () => {
       <main className="ml-64 flex-1 p-8" data-testid="admin-dashboard-page">
         <div className="mb-6">
           <h2 className="text-4xl font-black tracking-tight text-[#1E3F30]">Dashboard</h2>
-          <p className="text-[#5C665D] mt-2">Welcome back, {user?.name}</p>
+          <p className="text-[#5C665D] mt-2">{(new Date().getHours() < 12 ? "Good Morning" : new Date().getHours() < 17 ? "Good Afternoon" : "Good Evening")}, {user?.name || "Admin"}</p>
         </div>
 
         {/* Date range picker */}
