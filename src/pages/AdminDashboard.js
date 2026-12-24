@@ -70,7 +70,7 @@ export const AdminDashboard = () => {
       <AdminSidebar />
       <main className="ml-64 flex-1 p-8" data-testid="admin-dashboard-page">
         <div className="mb-6">
-          <h2 className="text-4xl font-black tracking-tight text-[#1E3F30]">Dashboard</h2>
+          <div className="flex items-center justify-between gap-4"><h2 className="text-4xl font-black tracking-tight text-[#1E3F30]">Dashboard</h2><a href="/admin/vts" className="px-5 py-2.5 rounded-full bg-[#166534] hover:bg-[#14532D] text-white text-sm font-semibold shadow-sm transition-colors">VTS System</a></div>
           <p className="text-[#5C665D] mt-2">{(new Date().getHours() < 12 ? "Good Morning" : new Date().getHours() < 17 ? "Good Afternoon" : "Good Evening")}, {user?.name || "Admin"}</p>
         </div>
 
