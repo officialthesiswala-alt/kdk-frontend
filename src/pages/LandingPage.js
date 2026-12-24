@@ -211,9 +211,9 @@ export function LandingPage() {
         </div>
         <div className="grid md:grid-cols-3 gap-6">
           {[
-            { img: `${ASSET_BASE}/05_live_tracking_preview.png`, title: 'Live Tracking', desc: 'Track vehicles and field teams in real time.' },
-            { img: `${ASSET_BASE}/06_ward_monitor_preview.png`, title: 'Ward Monitor', desc: 'Monitor ward-wise collection and performance.' },
-            { img: `${ASSET_BASE}/07_reports_analytics_preview.png`, title: 'Reports & Analytics', desc: 'Get detailed insights and operational reports.' },
+            { img: `/assets/preview-tracking.jpg`, title: 'Live Tracking', desc: 'Track vehicles and field teams in real time.' },
+            { img: `/assets/preview-ward.jpg`, title: 'Ward Monitor', desc: 'Monitor ward-wise collection and performance.' },
+            { img: `/assets/preview-reports.jpg`, title: 'Reports & Analytics', desc: 'Get detailed insights and operational reports.' },
           ].map((p) => (
             <div key={p.title} className="bg-white rounded-2xl overflow-hidden border border-[#E5EDE5] shadow-sm">
               <img src={p.img} alt={p.title} className="w-full h-48 object-cover border-b border-[#E5EDE5]" />
