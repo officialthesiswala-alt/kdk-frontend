@@ -106,7 +106,7 @@ export const AdminSidebar = () => {
         })}
       </nav>
       <div className="p-3 border-t border-[#2C5C46]">
-        <Link to="/profile" className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-white/80 hover:text-white transition-colors">Profile Settings</Link>
+        <a href="/profile" className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-white/80 hover:text-white transition-colors">Profile Settings</a>
         <button
           data-testid="admin-logout-btn"
           onClick={handleLogout}
