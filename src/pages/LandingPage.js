@@ -1,4 +1,4 @@
-﻿import React from 'react';
+﻿import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Play, Shield, MapPin, BarChart3, Cloud, Landmark, Sparkles } from 'lucide-react';
 
@@ -19,6 +19,8 @@ const services = [
 ];
 
 export function LandingPage() {
+  const [contactForm, setContactForm] = useState({ name: '', phone: '', email: '', message: '' });
+  const [submitted, setSubmitted] = useState(false);
   return (
     <div className="min-h-screen scroll-smooth bg-[#F6FAF6] text-[#111827] font-sans">
       {/* Top Navbar */}
@@ -34,8 +36,8 @@ export function LandingPage() {
             <a href="#why-us" className="hover:text-[#166534]">Features</a>
             <a href="#preview" className="hover:text-[#166534]">Platform</a>
             <a href="#pricing" className="hover:text-[#166534]">Pricing</a>
-            <Link to="/public-bill" className="hover:text-[#166534]">Pay Bill</Link>
-            <Link to="/public-complaint" className="hover:text-[#166534]">Complaints</Link>
+            
+            <a href="#contact" className="hover:text-[#166534]">Contact</a>
             <a href="mailto:sales@kdkenviro.in" className="hover:text-[#166534]">sales@kdkenviro.in</a>
           </nav>
 
@@ -265,6 +267,78 @@ export function LandingPage() {
         </div>
       </section>
 
+      {/* Contact Section & Form */}
+      <section id="contact" className="max-w-7xl mx-auto px-6 py-10">
+        <div className="bg-white rounded-3xl border border-[#E5EDE5] shadow-sm p-8 grid lg:grid-cols-12 gap-8">
+          <div className="lg:col-span-5 space-y-4">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#16A34A]">Contact Us</span>
+            <h2 className="text-2xl font-extrabold text-[#0F172A]">Get in Touch with KDK Enviro</h2>
+            <p className="text-sm text-[#4B5563]">
+              Have questions about SWM &amp; HRMS deployment, pricing, or a live demo? Reach out to our team.
+            </p>
+            <div className="space-y-2 text-sm text-[#374151] pt-2">
+              <p><strong>Phone:</strong> +919870108184, +919203871011</p>
+              <p><strong>Email:</strong> <a href="mailto:sales@kdkenviro.in" className="text-[#166534] hover:underline">sales@kdkenviro.in</a></p>
+              <p><strong>Registered Address:</strong> HN. 339, LIG Sec-10 S V, Avas Vikas Colony, Sadar, Agra, Uttar Pradesh 282007</p>
+            </div>
+          </div>
+          <div className="lg:col-span-7">
+            {submitted ? (
+              <div className="p-6 rounded-2xl bg-[#DCFCE7] text-[#166534] font-semibold text-sm">
+                Thank you for contacting KDK Enviro! Our team will reach out to you shortly.
+              </div>
+            ) : (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  setSubmitted(true);
+                }}
+                className="grid sm:grid-cols-2 gap-4"
+              >
+                <input
+                  type="text"
+                  required
+                  placeholder="Your Name"
+                  value={contactForm.name}
+                  onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
+                  className="px-4 py-2.5 rounded-xl border border-[#D1D5DB] text-sm outline-none focus:border-[#166534]"
+                />
+                <input
+                  type="tel"
+                  required
+                  placeholder="Phone Number"
+                  value={contactForm.phone}
+                  onChange={(e) => setContactForm({ ...contactForm, phone: e.target.value })}
+                  className="px-4 py-2.5 rounded-xl border border-[#D1D5DB] text-sm outline-none focus:border-[#166534]"
+                />
+                <input
+                  type="email"
+                  required
+                  placeholder="Email Address"
+                  value={contactForm.email}
+                  onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
+                  className="sm:col-span-2 px-4 py-2.5 rounded-xl border border-[#D1D5DB] text-sm outline-none focus:border-[#166534]"
+                />
+                <textarea
+                  rows={3}
+                  required
+                  placeholder="Your Message / Requirement"
+                  value={contactForm.message}
+                  onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
+                  className="sm:col-span-2 px-4 py-2.5 rounded-xl border border-[#D1D5DB] text-sm outline-none focus:border-[#166534]"
+                />
+                <button
+                  type="submit"
+                  className="sm:col-span-2 px-6 py-3 rounded-full bg-[#166534] hover:bg-[#14532D] text-white font-semibold text-sm transition-colors"
+                >
+                  Send Message
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
       <footer className="bg-[#0F2E1A] text-white mt-10">
         <div className="max-w-7xl mx-auto px-6 py-10 grid md:grid-cols-4 gap-8 text-sm">
@@ -299,7 +373,7 @@ export function LandingPage() {
               <a href="https://wa.me/919870108184" target="_blank" rel="noreferrer" className="px-3 py-1.5 rounded-full bg-[#25D366] text-white text-xs font-semibold hover:opacity-90">WhatsApp</a>
               <a href="tel:+919203871011" className="px-3 py-1.5 rounded-full bg-white text-[#14532D] text-xs font-semibold hover:bg-[#F0FDF4]">Call Now</a>
             </div>
-            <p className="text-xs text-white/75 mt-1">Gwalior, Madhya Pradesh, India</p>
+            <p className="text-xs text-white/75 mt-1">HN. 339, LIG Sec-10 S V, Avas Vikas Colony, Sadar, Agra, Uttar Pradesh 282007</p>
           </div>
         </div>
         <div className="border-t border-white/10 text-center py-4 text-xs text-white/60">
@@ -307,7 +381,7 @@ export function LandingPage() {
         </div>
       </footer>
       {/* Floating WhatsApp & Call Buttons */}
-      <div className="fixed bottom-5 right-5 z-40 flex flex-col gap-2.5">
+      <div className="fixed bottom-20 right-5 z-40 flex flex-col gap-2.5">
         <a
           href="https://wa.me/919870108184"
           target="_blank"
