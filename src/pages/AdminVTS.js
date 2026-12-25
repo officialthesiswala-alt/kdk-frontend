@@ -48,7 +48,8 @@ export function AdminVTS() {
   // Vehicle / GPS / Camera forms
   const [newVehicle, setNewVehicle] = useState({ id: '', type: 'Tata Ace', category: 'Primary', fuel: 'Diesel', ward: 'Ward-01', zone: 'Sector-1(EAST)' });
   const [newGps, setNewGps] = useState({ imei: '', vehicle: '', sim: '', status: 'Active' });
-  const [newCam, setNewCam] = useState({ id: '', name: '', vehicle: '', url: '', status: 'Online' });
+  const [camMode, setCamMode] = useState('IP');
+  const [newCam, setNewCam] = useState({ id: '', name: '', vehicle: '', ip: '', port: '554', channel: '1', username: 'admin', password: '', url: '', status: 'Online' });
 
   const filtered = vehicles.filter((v) =>
     !search || v.id.toLowerCase().includes(search.toLowerCase()) || v.ward.toLowerCase().includes(search.toLowerCase())
@@ -71,8 +72,8 @@ export function AdminVTS() {
   const addCamera = (e) => {
     e.preventDefault();
     if (!newCam.id) return;
-    setCameras([newCam, ...cameras]);
-    setNewCam({ id: '', name: '', vehicle: '', url: '', status: 'Online' });
+    setCameras([{ ...newCam, mode: camMode }, ...cameras]);
+    setNewCam({ id: '', name: '', vehicle: '', ip: '', port: '554', channel: '1', username: 'admin', password: '', url: '', status: 'Online' });
   };
 
   const saveGeofence = (e) => {
@@ -303,18 +304,34 @@ export function AdminVTS() {
         {/* Cameras Tab */}
         {tab === 'cameras' && (
           <div className="bg-white rounded-2xl border p-6 space-y-5">
-            <h2 className="font-bold text-lg flex items-center gap-2"><Camera className="w-5 h-5 text-[#166534]" /> Add / Manage Cameras</h2>
-            <form onSubmit={addCamera} className="grid sm:grid-cols-5 gap-3">
-              <input type="text" required placeholder="Camera ID" value={newCam.id} onChange={(e) => setNewCam({ ...newCam, id: e.target.value })} className="px-3 py-2 rounded-xl border text-sm" />
-              <input type="text" required placeholder="Name" value={newCam.name} onChange={(e) => setNewCam({ ...newCam, name: e.target.value })} className="px-3 py-2 rounded-xl border text-sm" />
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="font-bold text-lg flex items-center gap-2"><Camera className="w-5 h-5 text-[#166534]" /> Add / Manage Cameras</h2>
+              <div className="flex gap-2">
+                <button type="button" onClick={() => setCamMode('IP')} className={`px-4 py-1.5 rounded-full text-xs font-semibold ${camMode === 'IP' ? 'bg-[#166534] text-white' : 'bg-[#F3F4F6] text-[#374151]'}`}>IP Camera</button>
+                <button type="button" onClick={() => setCamMode('DVR')} className={`px-4 py-1.5 rounded-full text-xs font-semibold ${camMode === 'DVR' ? 'bg-[#166534] text-white' : 'bg-[#F3F4F6] text-[#374151]'}`}>DVR / NVR (DBR)</button>
+              </div>
+            </div>
+            <form onSubmit={addCamera} className="grid sm:grid-cols-4 gap-3">
+              <input type="text" required placeholder="Camera ID (CAM-03)" value={newCam.id} onChange={(e) => setNewCam({ ...newCam, id: e.target.value })} className="px-3 py-2 rounded-xl border text-sm" />
+              <input type="text" required placeholder="Camera Name" value={newCam.name} onChange={(e) => setNewCam({ ...newCam, name: e.target.value })} className="px-3 py-2 rounded-xl border text-sm" />
               <input type="text" required placeholder="Vehicle / Location" value={newCam.vehicle} onChange={(e) => setNewCam({ ...newCam, vehicle: e.target.value })} className="px-3 py-2 rounded-xl border text-sm" />
-              <input type="text" placeholder="Stream URL" value={newCam.url} onChange={(e) => setNewCam({ ...newCam, url: e.target.value })} className="px-3 py-2 rounded-xl border text-sm" />
-              <button type="submit" className="inline-flex items-center justify-center gap-1 px-4 py-2 rounded-xl bg-[#166534] text-white text-sm font-semibold"><Plus className="w-4 h-4" /> Add Camera</button>
+              <input type="text" required placeholder={camMode === 'IP' ? 'IP Address (192.168.1.50)' : 'DVR IP / Host'} value={newCam.ip} onChange={(e) => setNewCam({ ...newCam, ip: e.target.value })} className="px-3 py-2 rounded-xl border text-sm" />
+              <input type="text" placeholder="Port (554 / 8000)" value={newCam.port} onChange={(e) => setNewCam({ ...newCam, port: e.target.value })} className="px-3 py-2 rounded-xl border text-sm" />
+              {camMode === 'DVR' && (
+                <input type="text" placeholder="Channel No (1, 2...)" value={newCam.channel} onChange={(e) => setNewCam({ ...newCam, channel: e.target.value })} className="px-3 py-2 rounded-xl border text-sm" />
+              )}
+              <input type="text" placeholder="Username (admin)" value={newCam.username} onChange={(e) => setNewCam({ ...newCam, username: e.target.value })} className="px-3 py-2 rounded-xl border text-sm" />
+              <input type="password" placeholder="Password" value={newCam.password} onChange={(e) => setNewCam({ ...newCam, password: e.target.value })} className="px-3 py-2 rounded-xl border text-sm" />
+              <input type="text" placeholder="RTSP / Stream URL (optional)" value={newCam.url} onChange={(e) => setNewCam({ ...newCam, url: e.target.value })} className="sm:col-span-3 px-3 py-2 rounded-xl border text-sm" />
+              <button type="submit" className="inline-flex items-center justify-center gap-1 px-4 py-2 rounded-xl bg-[#166534] text-white text-sm font-semibold"><Plus className="w-4 h-4" /> Add {camMode} Camera</button>
             </form>
             <div className="grid sm:grid-cols-3 gap-3">
               {cameras.map((c) => (
                 <div key={c.id} className="p-4 rounded-2xl border flex items-center justify-between">
-                  <div><div className="font-bold text-sm">{c.id} — {c.name}</div><div className="text-xs text-[#6B7280]">{c.vehicle} • {c.status}</div></div>
+                  <div>
+                    <div className="font-bold text-sm">{c.id} — {c.name} <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#166534] ml-1">{c.mode || 'IP'}</span></div>
+                    <div className="text-xs text-[#6B7280]">{c.vehicle} • {c.ip ? `${c.ip}:${c.port}` : c.url}</div>
+                  </div>
                   <button onClick={() => setCameras(cameras.filter((x) => x.id !== c.id))} className="text-red-500"><Trash2 className="w-4 h-4" /></button>
                 </div>
               ))}
