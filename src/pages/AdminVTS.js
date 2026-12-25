@@ -269,6 +269,7 @@ export function AdminVTS() {
                     </>
                   ) : (
                     <>
+                      <input type="text" placeholder="Camera Serial No (SN)" value={form.camSn} onChange={(e) => setForm({ ...form, camSn: e.target.value })} className="px-3 py-2 rounded-xl border text-sm" />
                       <input type="text" placeholder="Camera IP Address" value={form.camIp} onChange={(e) => setForm({ ...form, camIp: e.target.value })} className="px-3 py-2 rounded-xl border text-sm" />
                       <input type="text" placeholder="Port (554)" value={form.camPort} onChange={(e) => setForm({ ...form, camPort: e.target.value })} className="px-3 py-2 rounded-xl border text-sm" />
                     </>
@@ -324,11 +325,15 @@ export function AdminVTS() {
                 <h3 className="font-bold text-lg flex items-center gap-2"><Camera className="w-5 h-5 text-[#166534]" /> Live Camera — {liveCamVehicle.id}</h3>
                 <button onClick={() => setLiveCamVehicle(null)} className="p-1 rounded-full hover:bg-[#F3F4F6]"><X className="w-5 h-5" /></button>
               </div>
-              <div className="bg-[#111827] text-white rounded-2xl h-64 flex flex-col items-center justify-center p-4 text-center space-y-2">
-                <Play className="w-10 h-10 text-[#22C55E]" />
-                <div className="text-sm font-semibold">{liveCamVehicle.camMode || 'IP'} Stream Connected</div>
-                <div className="text-xs text-white/70">{liveCamVehicle.camUrl || `${liveCamVehicle.camIp}:${liveCamVehicle.camPort} (Ch ${liveCamVehicle.camChannel || 1})`}</div>
-              </div>
+              {liveCamVehicle.camUrl && liveCamVehicle.camUrl.startsWith('http') ? (
+                <iframe title="Live Camera" src={liveCamVehicle.camUrl} className="w-full h-64 rounded-2xl border bg-black" allowFullScreen />
+              ) : (
+                <div className="bg-[#111827] text-white rounded-2xl h-64 flex flex-col items-center justify-center p-4 text-center space-y-2">
+                  <Play className="w-10 h-10 text-[#22C55E]" />
+                  <div className="text-sm font-semibold">{liveCamVehicle.camMode || 'IP'} Camera Configured</div>
+                  <div className="text-xs text-white/70">SN: {liveCamVehicle.camSn || '-'} • {liveCamVehicle.camUrl || `${liveCamVehicle.camIp}:${liveCamVehicle.camPort}`}</div>
+                </div>
+              )}
             </div>
           </div>
         )}
