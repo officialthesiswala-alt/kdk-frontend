@@ -17,6 +17,7 @@ import { FieldPhotos } from './pages/FieldPhotos';
 import { MyRoutes } from './pages/MyRoutes';
 import { AdminDashboard } from './pages/AdminDashboard';
 import { AdminVTS } from './pages/AdminVTS';
+import { CameraPush } from './pages/CameraPush';
 import { AdminEmployees } from './pages/AdminEmployees';
 import { AdminAttendance } from './pages/AdminAttendance';
 import { AdminLeaveRequests } from './pages/AdminLeaveRequests';
@@ -86,7 +87,8 @@ const AppRoutes = () => {
       <Route path="/kiosk/feedback/:toilet_id" element={<KioskFeedback />} />
 
       {/* Admin routes */}
-      <Route path="/admin/vts" element={<AdminVTS />} />
+      <Route path="/camera-push" element={<CameraPush />} />
+          <Route path="/admin/vts" element={<AdminVTS />} />
           <Route path="/admin/dashboard" element={<ProtectedRoute adminOnly><AdminDashboard /></ProtectedRoute>} />
       <Route path="/admin/employees" element={<ProtectedRoute adminOnly><AdminEmployees /></ProtectedRoute>} />
       <Route path="/admin/designations" element={<ProtectedRoute adminOnly><AdminDesignations /></ProtectedRoute>} />
