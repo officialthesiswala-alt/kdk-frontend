@@ -48,7 +48,7 @@ export function AdminVTS() {
   const [form, setForm] = useState({
     id: '', type: 'Tata Ace', category: 'Primary', fuel: 'Diesel', ward: 'Ward-01', zone: 'Sector-1(EAST)',
     imei: '', sim: '',
-    camMode: 'IP', camIp: '', camPort: '554', camChannel: '1', camUser: 'admin', camPass: '', camUrl: '',
+    camMode: 'IP', camSn: '', camIp: '', camPort: '554', camChannel: '1', camUser: 'admin', camPass: '', camUrl: '',
   });
 
   const filtered = vehicles.filter((v) =>
@@ -69,7 +69,7 @@ export function AdminVTS() {
     ]);
     setForm({
       id: '', type: 'Tata Ace', category: 'Primary', fuel: 'Diesel', ward: 'Ward-01', zone: 'Sector-1(EAST)',
-      imei: '', sim: '', camMode: 'IP', camIp: '', camPort: '554', camChannel: '1', camUser: 'admin', camPass: '', camUrl: '',
+      imei: '', sim: '', camMode: 'IP', camSn: '', camIp: '', camPort: '554', camChannel: '1', camUser: 'admin', camPass: '', camUrl: '',
     });
   };
 
@@ -259,13 +259,22 @@ export function AdminVTS() {
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-bold uppercase text-[#6B7280]">Camera Mode:</span>
                   <button type="button" onClick={() => setForm({ ...form, camMode: 'IP' })} className={`px-3 py-1 rounded-full text-xs font-semibold ${form.camMode === 'IP' ? 'bg-[#166534] text-white' : 'bg-[#F3F4F6]'}`}>IP Camera</button>
-                  <button type="button" onClick={() => setForm({ ...form, camMode: 'DVR' })} className={`px-3 py-1 rounded-full text-xs font-semibold ${form.camMode === 'DVR' ? 'bg-[#166534] text-white' : 'bg-[#F3F4F6]'}`}>DVR / NVR (DBR)</button>
+                  <button type="button" onClick={() => setForm({ ...form, camMode: 'DVR' })} className={`px-3 py-1 rounded-full text-xs font-semibold ${form.camMode === 'DVR' ? 'bg-[#166534] text-white' : 'bg-[#F3F4F6]'}`}>DVR / NVR (gCMOB / SN)</button>
                 </div>
                 <div className="grid sm:grid-cols-4 gap-3">
-                  <input type="text" placeholder={form.camMode === 'IP' ? 'Camera IP Address' : 'DVR IP / Host'} value={form.camIp} onChange={(e) => setForm({ ...form, camIp: e.target.value })} className="px-3 py-2 rounded-xl border text-sm" />
-                  <input type="text" placeholder="Port (554 / 8000)" value={form.camPort} onChange={(e) => setForm({ ...form, camPort: e.target.value })} className="px-3 py-2 rounded-xl border text-sm" />
-                  {form.camMode === 'DVR' && <input type="text" placeholder="Channel No" value={form.camChannel} onChange={(e) => setForm({ ...form, camChannel: e.target.value })} className="px-3 py-2 rounded-xl border text-sm" />}
-                  <input type="text" placeholder="RTSP / Stream URL" value={form.camUrl} onChange={(e) => setForm({ ...form, camUrl: e.target.value })} className="px-3 py-2 rounded-xl border text-sm" />
+                  {form.camMode === 'DVR' ? (
+                    <>
+                      <input type="text" placeholder="Device SN Number (gCMOB)" value={form.camSn} onChange={(e) => setForm({ ...form, camSn: e.target.value })} className="px-3 py-2 rounded-xl border text-sm" />
+                      <input type="text" placeholder="Channel No (1, 2...)" value={form.camChannel} onChange={(e) => setForm({ ...form, camChannel: e.target.value })} className="px-3 py-2 rounded-xl border text-sm" />
+                    </>
+                  ) : (
+                    <>
+                      <input type="text" placeholder="Camera IP Address" value={form.camIp} onChange={(e) => setForm({ ...form, camIp: e.target.value })} className="px-3 py-2 rounded-xl border text-sm" />
+                      <input type="text" placeholder="Port (554)" value={form.camPort} onChange={(e) => setForm({ ...form, camPort: e.target.value })} className="px-3 py-2 rounded-xl border text-sm" />
+                    </>
+                  )}
+                  <input type="text" placeholder="Username (admin)" value={form.camUser} onChange={(e) => setForm({ ...form, camUser: e.target.value })} className="px-3 py-2 rounded-xl border text-sm" />
+                  <input type="password" placeholder="Password" value={form.camPass} onChange={(e) => setForm({ ...form, camPass: e.target.value })} className="px-3 py-2 rounded-xl border text-sm" />
                 </div>
               </div>
 
